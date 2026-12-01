@@ -71,8 +71,11 @@ npm run audit
 ```
 
 `validate` runs ESLint, the Node and Storybook tests, TypeScript checking, and both application and
-Storybook builds. `audit` checks the dependency graph. Do not suppress a compiler, lint, test, or
-audit failure simply to make the checks pass; investigate it and describe any unresolved blocker.
+Storybook builds. `audit` checks the dependency graph and fails on high or critical findings.
+Investigate audit findings and address relevant vulnerabilities, but unrelated findings do not block
+PR acceptance. The release workflow enforces the audit gate before producing release artifacts or
+deploying. Do not suppress findings or other validation failures simply to make checks pass;
+describe any unresolved findings in the handoff.
 
 During development, use `npm run test:unit -- <file>` or `npm run test:ui -- <story-file>` for the
 affected behavior. `npm run test:watch` reruns tests while editing. Run the full checkpoint once
@@ -82,9 +85,9 @@ For documentation-only changes, check the diff, local links, referenced paths, a
 commands. A full browser test and build run is unnecessary unless the change also affects code,
 configuration, or executable examples.
 
-The [PR workflow](.github/workflows/ci.yml) checks installs, dependencies, lint, types, tests, and
-builds. The [release workflow](.github/workflows/release.yml) validates tags before producing
-artifacts or deploying stable releases. CI uploads browser-test failure screenshots from
+The [PR workflow](.github/workflows/ci.yml) checks installs, lint, types, tests, and builds.
+The [release workflow](.github/workflows/release.yml) also validates tags and audits dependencies
+before producing artifacts or deploying stable releases. CI uploads browser-test failure screenshots from
 `test-results/`. Do not describe these checks as required branch protections unless that setting
 has been verified separately.
 

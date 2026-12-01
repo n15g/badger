@@ -26,3 +26,7 @@ Review the upgrader's optional addon suggestions before accepting them, then run
 Dependency updates must include the lockfile and preserve the `allowScripts` policy in
 [`package.json`](../package.json). See [Contributing](../CONTRIBUTING.md#development-workflow)
 for the development workflow and [Testing](testing.md) for test commands and fixtures.
+
+Dependency audits are a release safeguard, not a PR merge gate. Investigate findings during
+dependency maintenance and document any accepted exposure in the maintenance backlog. High or
+critical findings must be resolved before a release can produce artifacts or deploy.
