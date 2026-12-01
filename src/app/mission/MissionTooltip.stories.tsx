@@ -3,7 +3,7 @@
 import MissionTooltip from './MissionTooltip.tsx'
 import { STORYBOOK_CONTENT } from '../../../.storybook/storybook-content.ts'
 import { Meta, StoryObj } from '@storybook/react-vite'
-import { MoralityList } from 'coh-content-db'
+import { Mission } from 'coh-content-db'
 import { Box, Typography } from '@mui/joy'
 
 const meta: Meta<typeof MissionTooltip> = {
@@ -39,13 +39,13 @@ export const Multiple_Contacts: StoryType = {
 
 export const Minimal: StoryType = {
   args: {
-    mission: {
+    mission: new Mission({
       key: 'no-level-range',
       type: 'story-arc',
-      morality: new MoralityList(['heroic']),
+      morality: ['heroic'],
       name: 'No Level Range Test',
       links: [],
-    },
+    }),
     children: <Box/>,
     open: true
   },
