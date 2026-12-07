@@ -7,13 +7,13 @@ const config: StorybookConfig = {
     '../src/app/**/*.stories.@(ts|tsx|js|jsx)'
   ],
   addons: [
-    '@storybook/addon-vitest',
-    '@vueless/storybook-dark-mode'
+    '@storybook/addon-vitest'
   ],
   framework: {
     'name': '@storybook/react-vite',
     'options': {}
   },
+  storySorts: [{ method: 'alphabetical' }],
 }
 
 export default config

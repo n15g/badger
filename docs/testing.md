@@ -42,6 +42,8 @@ explicit provider tree. Every Joy UI wrapper is inside the theme. Routing starts
 inside the story, without changing Storybook's URL. Keep dependent providers in this component;
 use component decorators for independent presentation, such as displaying inline text in a sentence.
 
+Use the **Theme** toolbar menu to switch the Badger preview between Light and Dark. The selection carries across stories.
+
 Display stories use component `args` and do not open IndexedDB. Connected stories opt into real
 character providers and persistence with the typed `storyParameters` helper, at component or story level:
 

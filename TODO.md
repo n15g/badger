@@ -4,20 +4,6 @@ This backlog records non-critical maintenance work and deliberate technical deci
 
 ## Candidate Work
 
-### Update Storybook's TypeScript docgen dependency
-
-The current Storybook React/Vite integration depends on
-`@joshwooding/vite-plugin-react-docgen-typescript` 0.7.x, which requires `glob` 13.x
-and `minimatch` 10.x. The latest compatible versions still have moderate denial-of-service
-findings ([glob](https://github.com/advisories/GHSA-qxr8-q827-836c),
-[minimatch](https://github.com/advisories/GHSA-g3hv-75wg-m249)).
-
-- These dependencies run only in development/build tooling with repository-controlled file
-  patterns and exclusions; they are not shipped in the application.
-- Follow a supported Storybook update that adopts the newer docgen plugin or patched glob
-  dependencies. Avoid forcing incompatible transitive major versions solely to clear the audit.
-- Reassess the exposure if build patterns or exclusions ever accept untrusted input.
-
 ### Replace Moment
 
 [Moment](https://momentjs.com/docs/#/-project-status/) is a stable legacy project in maintenance mode. Badger uses it for relative timestamps and a small number of display formats.
