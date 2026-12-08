@@ -4,6 +4,7 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 
 export default defineConfig({
   test: {
+    attachmentsDir: 'test-results',
     projects: [
       {
         test: {
@@ -20,11 +21,12 @@ export default defineConfig({
         })],
         test: {
           name: 'storybook',
+          // Allow the local browser runner to save failure screenshots for CI.
+          api: { host: '127.0.0.1', allowWrite: true, allowExec: false },
           browser: {
             enabled: true,
             headless: true,
             screenshotFailures: true,
-            screenshotDirectory: 'test-results/screenshots',
             provider: playwright(),
             instances: [{ browser: 'chromium' }],
           },
